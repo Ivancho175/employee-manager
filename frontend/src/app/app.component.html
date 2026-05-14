@@ -22,7 +22,7 @@
       <td>{{ emp.status }}</td>
       <td>{{ emp.hireDate }}</td>
       <td class="actions">
-        <mat-icon>edit</mat-icon>
+        <mat-icon (click)="editEmployee(emp)">edit</mat-icon>
         <mat-icon (click)="deleteEmployee(emp.id)">delete</mat-icon>
       </td>
     </tr>

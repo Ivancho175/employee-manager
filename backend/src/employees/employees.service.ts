@@ -55,6 +55,8 @@ export class EmployeesService {
 
     const response = {
       message: `El empleado ${name}, ha sido eliminado de la base con éxito`,
+      code: 200,
+      status: 'OK',
     };
 
     return response;

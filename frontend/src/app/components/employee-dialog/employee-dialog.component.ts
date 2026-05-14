@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Inject } from '@angular/core';
 import {
   FormBuilder,
   FormGroup,
@@ -6,7 +6,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { MatDialogModule } from '@angular/material/dialog';
-import { MatDialogRef } from '@angular/material/dialog';
+import { MatDialogRef, MAT_DIALOG_DATA } from '@angular/material/dialog';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
@@ -40,6 +40,7 @@ export class EmployeeDialogComponent {
     private fb: FormBuilder,
     private dialogRef: MatDialogRef<EmployeeDialogComponent>,
     private employeesService: EmployeesService,
+    @Inject(MAT_DIALOG_DATA) public data: any,
   ) {
     this.form = this.fb.group({
       name: ['', Validators.required],
@@ -49,6 +50,13 @@ export class EmployeeDialogComponent {
       status: ['', Validators.required],
       hireDate: ['', Validators.required],
     });
+
+    if (this.data) {
+      this.form.patchValue({
+        ...this.data,
+        hireDate: new Date(this.data.hireDate),
+      });
+    }
   }
 
   submit() {
@@ -59,9 +67,17 @@ export class EmployeeDialogComponent {
       hireDate: this.form.value.hireDate.toISOString().split('T')[0],
     };
 
-    this.employeesService.addEmployee(payload).subscribe(() => {
-      this.dialogRef.close(true);
-    });
+    if (this.data) {
+      this.employeesService
+        .updateEmployee(this.data.id, payload)
+        .subscribe(() => {
+          this.dialogRef.close(true);
+        });
+    } else {
+      this.employeesService.addEmployee(payload).subscribe(() => {
+        this.dialogRef.close(true);
+      });
+    }
   }
 
   close() {

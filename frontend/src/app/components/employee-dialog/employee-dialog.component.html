@@ -1,7 +1,7 @@
 <div class="dialog-container">
 
     <div class="dialog-header">
-        <h2>Agregar empleado</h2>
+        <h2>{{ data ? 'Editar empleado' : 'Agregar empleado' }}</h2>
         <button class="close-btn" (click)="close()">✖</button>
     </div>
 
@@ -46,7 +46,7 @@
             <mat-datepicker #picker></mat-datepicker>
         </mat-form-field>
 
-        <button type="submit" class="submit-btn">Enviar</button>
+        <button type="button" (click)="submit()" class="submit-btn">{{ data ? 'Editar' : 'Guardar' }}</button>
 
     </form>
 </div>

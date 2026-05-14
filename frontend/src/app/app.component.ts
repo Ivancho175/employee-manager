@@ -39,16 +39,30 @@ export class AppComponent implements OnInit {
       if (result) {
         this.loadEmployees();
       }
-    })
+    });
+  }
+
+  editEmployee(employee: Employee) {
+    const dialogRef = this.dialog.open(EmployeeDialogComponent, {
+      width: '400px',
+      data: employee,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.loadEmployees();
+      }
+    });
   }
 
   deleteEmployee(id: string) {
     const confirmDelete = confirm('¿Eliminar este empleado?');
 
     if (!confirmDelete) return;
-    
-    this.employeesService.deleteEmployee(id).subscribe(() => {
+
+    this.employeesService.deleteEmployee(id).subscribe((res: any) => {
+      alert(res.message);
       this.loadEmployees();
-    })
+    });
   }
 }
