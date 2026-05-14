@@ -9,5 +9,17 @@ export class Employee {
   name: string;
 
   @Column()
+  email: string;
+
+  @Column()
   role: string;
+
+  @Column()
+  department: string;
+
+  @Column()
+  status: string;
+
+  @Column()
+  hireDate: string;
 }

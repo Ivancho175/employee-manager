@@ -1,0 +1,52 @@
+<div class="dialog-container">
+
+    <div class="dialog-header">
+        <h2>Agregar empleado</h2>
+        <button class="close-btn" (click)="close()">✖</button>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+        <mat-form-field appearance="outline">
+            <input matInput placeholder="Nombre" formControlName="name" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <input matInput placeholder="Email" formControlName="email" />
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-select placeholder="Rol" formControlName="role">
+                @for (r of roles; track r) {
+                <mat-option [value]="r">{{ r }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-select placeholder="Departamento" formControlName="department">
+                @for (d of departments; track d) {
+                <mat-option [value]="d">{{ d }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <mat-select placeholder="Estado" formControlName="status">
+                @for (s of statuses; track s) {
+                <mat-option [value]="s">{{ s }}</mat-option>
+                }
+            </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+            <input matInput [matDatepicker]="picker" placeholder="Fecha de ingreso" formControlName="hireDate"
+                [min]="minDate" />
+            <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+            <mat-datepicker #picker></mat-datepicker>
+        </mat-form-field>
+
+        <button type="submit" class="submit-btn">Enviar</button>
+
+    </form>
+</div>

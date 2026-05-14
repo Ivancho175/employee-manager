@@ -1,0 +1,59 @@
+.employees-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.employees-table th {
+  background-color: #1976d2;
+  color: white;
+}
+
+.employees-table th,
+.employees-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: left;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-evenly;
+  gap: 10px;
+  color: #1976d2;
+}
+
+.actions mat-icon {
+  cursor: pointer;
+}
+
+.actions mat-icon:hover {
+  color: red;
+}
+
+.fab-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+
+  width: 56px;
+  height: 56px;
+
+  border: none;
+  border-radius: 16px;
+
+  background-color: #1976d2; // 👈 azul Material (azure-like)
+  color: white;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  cursor: pointer;
+
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.fab-button:hover {
+  opacity: 0.9;
+}

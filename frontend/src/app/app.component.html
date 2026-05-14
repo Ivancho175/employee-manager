@@ -1,0 +1,35 @@
+<h1>Empleados</h1>
+
+<table class="employees-table">
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Email</th>
+      <th>Rol</th>
+      <th>Departamento</th>
+      <th>Estado</th>
+      <th>Fecha de ingreso</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (emp of employees; track emp.id) {
+    <tr>
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.role }}</td>
+      <td>{{ emp.department }}</td>
+      <td>{{ emp.status }}</td>
+      <td>{{ emp.hireDate }}</td>
+      <td class="actions">
+        <mat-icon>edit</mat-icon>
+        <mat-icon (click)="deleteEmployee(emp.id)">delete</mat-icon>
+      </td>
+    </tr>
+    }
+  </tbody>
+</table>
+
+<button class="fab-button" (click)="openDialog()">
+  <mat-icon>person_add</mat-icon>
+</button>

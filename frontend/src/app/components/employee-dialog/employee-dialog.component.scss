@@ -1,0 +1,50 @@
+.dialog-container {
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.dialog-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.submit-btn {
+  align-self: flex-end;
+
+  padding: 8px 16px;
+
+  border: none;
+  border-radius: 8px;
+
+  background-color: #1976d2; // mismo azul del FAB
+  color: white;
+
+  cursor: pointer;
+  font-weight: 500;
+
+  transition: opacity 0.2s ease;
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}

@@ -46,13 +46,17 @@ export class EmployeesService {
     return this.employeeRepository.save(employee);
   }
 
-  async remove(id: string): Promise<string> {
+  async remove(id: string) {
     const employee = await this.findOne(id);
 
     const name = employee.name;
 
     await this.employeeRepository.remove(employee);
 
-    return `El empleado ${name}, ha sido eliminado de la base con éxito`;
+    const response = {
+      message: `El empleado ${name}, ha sido eliminado de la base con éxito`,
+    };
+
+    return response;
   }
 }
