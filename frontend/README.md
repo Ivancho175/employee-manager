@@ -1,59 +1,142 @@
-# Frontend
+# 🎨 Employee Manager Frontend
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 19.2.9.
+Frontend application for the Employee Manager system, built with **Angular** and **Angular Material**.
 
-## Development server
+This app provides a clean and interactive interface to manage employees, fully integrated with a NestJS backend API.
 
-To start a local development server, run:
+---
+
+## 🚀 Tech Stack
+
+* **Angular (latest version)** — frontend framework
+* **Angular Material** — UI components
+* **Reactive Forms** — form handling and validation
+* **HttpClient** — API communication
+* **SCSS** — styling
+
+---
+
+## ✨ Features
+
+* Display employees in a responsive table
+* Create new employees via modal dialog
+* Edit existing employees (reusing the same modal)
+* Delete employees with instant UI update
+* Form validation (required fields, email format)
+* Datepicker with restricted past dates
+* Clean UI with Material Design components
+
+---
+
+## 🧩 UI Highlights
+
+* Full-width employee table
+* Floating action button (add employee)
+* Modal dialog for create/edit flows
+* Action column with edit/delete icons
+* Styled inputs and buttons
+* Responsive layout
+
+---
+
+## 📡 API Integration
+
+The frontend communicates with the backend via REST API.
+
+### Example base URL:
+
+```ts
+https://your-backend-url.onrender.com/employees
+```
+
+> ⚠️ Make sure to update the API URL depending on your environment (local vs production).
+
+---
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/YOUR-USERNAME/employee-manager.git
+cd employee-manager/frontend
+```
+
+---
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+---
+
+### 3. Run the application
 
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Then open:
 
 ```bash
-ng generate component component-name
+http://localhost:4200
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+---
 
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### 4. Build for production
 
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+The build output will be in:
 
 ```bash
-ng test
+/dist/frontend
 ```
 
-## Running end-to-end tests
+---
 
-For end-to-end (e2e) testing, run:
+## 🧠 Notes
 
-```bash
-ng e2e
-```
+* The app uses **standalone components** (no NgModules).
+* Uses modern Angular control flow (`@for`) instead of `*ngFor`.
+* The same dialog component is reused for both create and edit operations.
+* Backend validation is minimal; frontend handles most validation for simplicity.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+---
 
-## Additional Resources
+## 🚧 Future Improvements
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+* Add snackbar notifications (success/error feedback)
+* Add loading indicators
+* Add confirmation dialogs for delete
+* Implement filtering/search
+* Improve accessibility (ARIA, keyboard navigation)
+
+---
+
+## 🌐 Deployment
+
+The frontend can be deployed using:
+
+* Netlify
+* Vercel
+* GitHub Pages (static only)
+
+> Requires a deployed backend (e.g., Render)
+
+---
+
+## 👨‍💻 Author
+
+**Ivan Dario Velez**
+
+---
+
+## 📄 License
+
+This project is for educational and portfolio purposes.
