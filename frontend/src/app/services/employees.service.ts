@@ -16,7 +16,7 @@ export interface Employee {
   providedIn: 'root'
 })
 export class EmployeesService {
-  private apiUrl = 'http://localhost:3000/employees';
+  private apiUrl = 'https://employee-manager-backend-otzc.onrender.com/employees';
 
   constructor(private http: HttpClient) { }
 

@@ -54,7 +54,7 @@ export class EmployeeDialogComponent {
     if (this.data) {
       this.form.patchValue({
         ...this.data,
-        hireDate: new Date(this.data.hireDate),
+        hireDate: this.parseLocalDate(this.data.hireDate),
       });
     }
   }
@@ -82,5 +82,10 @@ export class EmployeeDialogComponent {
 
   close() {
     this.dialogRef.close();
+  }
+
+  parseLocalDate(dateString: string): Date {
+    const [year, month, day] = dateString.split('-').map(Number);
+    return new Date(year, month - 1, day);
   }
 }
